@@ -1,0 +1,556 @@
+/* ============================================================
+   BATEKHAN KEMHAN RI — Global Design System
+   Theme: Maroon (Merah Marun) + Gold (Emas)
+   Version: 2.0
+   ============================================================ */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ── CSS Variables / Design Tokens ── */
+:root {
+    --maroon-dark:    #4a0000;
+    --maroon:         #810202;
+    --maroon-medium:  #9b0303;
+    --maroon-light:   #b50404;
+    --maroon-pale:    #fff0f0;
+    --maroon-subtle:  #fde8e8;
+
+    --gold:           #C9A84C;
+    --gold-light:     #e8c96a;
+    --gold-pale:      #fdf6e3;
+    --gold-dark:      #a07c28;
+
+    --white:          #FFFFFF;
+    --off-white:      #F8F7F4;
+    --gray-50:        #F9FAFB;
+    --gray-100:       #F3F4F6;
+    --gray-200:       #E5E7EB;
+    --gray-300:       #D1D5DB;
+    --gray-400:       #9CA3AF;
+    --gray-500:       #6B7280;
+    --gray-600:       #4B5563;
+    --gray-700:       #374151;
+    --gray-800:       #1F2937;
+    --gray-900:       #111827;
+
+    --text-primary:   #1a1a2e;
+    --text-secondary: #4B5563;
+    --text-muted:     #9CA3AF;
+
+    --shadow-sm:      0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md:      0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg:      0 10px 30px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.06);
+    --shadow-xl:      0 20px 50px rgba(0,0,0,0.15);
+    --shadow-maroon:  0 8px 24px rgba(129, 2, 2, 0.35);
+    --shadow-gold:    0 4px 16px rgba(201, 168, 76, 0.3);
+
+    --radius-sm:      8px;
+    --radius-md:      12px;
+    --radius-lg:      16px;
+    --radius-xl:      20px;
+    --radius-2xl:     24px;
+
+    --transition:     all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base / Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: var(--off-white) !important;
+    color: var(--text-primary) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--maroon); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--maroon-light); }
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+    line-height: 1.3 !important;
+}
+
+/* ── Cards — Global Redesign ── */
+.card {
+    border: none !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-sm) !important;
+    background: var(--white);
+    transition: var(--transition) !important;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md) !important;
+    transform: translateY(-1px);
+}
+
+.card-header {
+    background: var(--white) !important;
+    border-bottom: 1px solid var(--gray-100) !important;
+    padding: 18px 24px !important;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    color: var(--text-primary) !important;
+}
+
+.card-body {
+    padding: 20px 24px !important;
+}
+
+/* ── Buttons — Global Redesign ── */
+.btn {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    border-radius: var(--radius-md) !important;
+    transition: var(--transition) !important;
+    letter-spacing: 0.3px;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.btn-primary, .btn-maroon {
+    background: linear-gradient(135deg, var(--maroon-medium), var(--maroon-dark)) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: var(--shadow-maroon) !important;
+}
+.btn-primary:hover, .btn-maroon:hover {
+    background: linear-gradient(135deg, var(--maroon-light), var(--maroon)) !important;
+    box-shadow: 0 8px 20px rgba(129,2,2,0.45) !important;
+    transform: translateY(-1px);
+    color: #fff !important;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark)) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: var(--shadow-gold) !important;
+}
+.btn-gold:hover {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold)) !important;
+    transform: translateY(-1px);
+    color: #fff !important;
+}
+
+.btn-outline-maroon {
+    border: 2px solid var(--maroon) !important;
+    color: var(--maroon) !important;
+    background: transparent !important;
+}
+.btn-outline-maroon:hover {
+    background: var(--maroon) !important;
+    color: #fff !important;
+    transform: translateY(-1px);
+}
+
+/* Override btn-danger → pakai maroon */
+.btn-danger {
+    background: linear-gradient(135deg, var(--maroon-medium), var(--maroon-dark)) !important;
+    border-color: var(--maroon) !important;
+}
+
+/* ── Badge ── */
+.badge {
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    padding: 4px 10px !important;
+    letter-spacing: 0.3px !important;
+}
+
+/* ── Form Controls ── */
+.form-control {
+    border: 1.5px solid var(--gray-200) !important;
+    border-radius: var(--radius-md) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    color: var(--text-primary) !important;
+    transition: var(--transition) !important;
+    padding: 10px 14px !important;
+    background: var(--white) !important;
+}
+.form-control:focus {
+    border-color: var(--maroon) !important;
+    box-shadow: 0 0 0 3px rgba(129, 2, 2, 0.12) !important;
+    outline: none !important;
+}
+
+.form-group label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--text-secondary) !important;
+    margin-bottom: 6px !important;
+    display: block;
+}
+
+/* Select2 override */
+.select2-container--default .select2-selection--single {
+    border: 1.5px solid var(--gray-200) !important;
+    border-radius: var(--radius-md) !important;
+    height: 42px !important;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 42px !important;
+    padding: 0 14px !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* ── Tables ── */
+.table {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13.5px !important;
+    color: var(--text-primary) !important;
+}
+.table thead th {
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    border: none !important;
+    padding: 12px 16px !important;
+}
+.table tbody tr {
+    transition: var(--transition) !important;
+}
+.table tbody tr:hover {
+    background-color: var(--maroon-pale) !important;
+}
+.table tbody td {
+    padding: 12px 16px !important;
+    vertical-align: middle !important;
+    border-color: var(--gray-100) !important;
+}
+
+/* ── Pagination ── */
+.page-item .page-link {
+    border-radius: var(--radius-sm) !important;
+    color: var(--maroon) !important;
+    border-color: var(--gray-200) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 500 !important;
+    margin: 0 2px !important;
+}
+.page-item.active .page-link {
+    background: var(--maroon) !important;
+    border-color: var(--maroon) !important;
+    color: #fff !important;
+}
+.page-item .page-link:hover {
+    background: var(--maroon-pale) !important;
+    color: var(--maroon) !important;
+}
+
+/* ── Alert ── */
+.alert {
+    border-radius: var(--radius-md) !important;
+    border: none !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 14px !important;
+    padding: 14px 18px !important;
+}
+
+/* ── Section Header ── */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 20px 0 !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.section-header h1 {
+    font-size: 1.4rem !important;
+    font-weight: 800 !important;
+    color: var(--text-primary) !important;
+    margin: 0 !important;
+}
+
+/* ── Main Content Area ── */
+.main-content {
+    padding-top: 90px !important;
+    background-color: var(--off-white) !important;
+}
+
+.section-body {
+    padding: 0 !important;
+}
+
+/* ── Header Custom (page titles) ── */
+.header-custom-vino {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)) !important;
+    border-radius: var(--radius-lg) !important;
+    padding: 18px 24px !important;
+    margin-bottom: 24px !important;
+    box-shadow: var(--shadow-maroon) !important;
+    color: #fff;
+}
+.header-left-group h1 {
+    font-size: 1.3rem !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    margin: 0 !important;
+}
+.header-left-group p {
+    font-size: 12px !important;
+    color: rgba(255,255,255,0.75) !important;
+    margin: 0 !important;
+}
+
+/* ── btn-tambah-custom redesign ── */
+.btn-tambah-custom {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark)) !important;
+    color: #fff !important;
+    padding: 10px 18px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    border-radius: var(--radius-md) !important;
+    border: none !important;
+    box-shadow: var(--shadow-gold) !important;
+    transition: var(--transition) !important;
+    text-decoration: none !important;
+}
+.btn-tambah-custom:hover {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold)) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 20px rgba(201,168,76,0.45) !important;
+    color: #fff !important;
+}
+
+/* ── Footer ── */
+.main-footer {
+    background: var(--white) !important;
+    border-top: 1px solid var(--gray-100) !important;
+    padding: 16px 24px !important;
+    font-size: 12px !important;
+    color: var(--text-muted) !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* ── Dropdown Menu ── */
+.dropdown-menu {
+    border: none !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-lg) !important;
+    padding: 8px !important;
+    font-family: 'Inter', sans-serif !important;
+    background: var(--white) !important;
+    backdrop-filter: blur(10px) !important;
+}
+.dropdown-item {
+    border-radius: var(--radius-sm) !important;
+    padding: 8px 14px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    transition: var(--transition) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+.dropdown-item:hover {
+    background: var(--maroon-pale) !important;
+    color: var(--maroon) !important;
+}
+.dropdown-item.text-danger:hover {
+    background: #fff0f0 !important;
+    color: var(--maroon) !important;
+}
+.dropdown-title {
+    padding: 6px 14px 10px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: var(--text-muted) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    border-bottom: 1px solid var(--gray-100) !important;
+    margin-bottom: 4px !important;
+}
+.dropdown-divider {
+    margin: 4px 0 !important;
+    border-color: var(--gray-100) !important;
+}
+
+/* ── SweetAlert Custom ── */
+.swal2-popup {
+    border-radius: var(--radius-xl) !important;
+    font-family: 'Inter', sans-serif !important;
+    padding: 24px 20px !important;
+    font-size: 14px !important;
+}
+.swal2-title {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    color: var(--text-primary) !important;
+}
+.swal2-confirm {
+    background: linear-gradient(135deg, var(--maroon-medium), var(--maroon-dark)) !important;
+    border: none !important;
+    border-radius: var(--radius-md) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+}
+.swal2-timer-progress-bar {
+    background: var(--gold) !important;
+}
+
+/* ── Modal ── */
+.modal-content {
+    border: none !important;
+    border-radius: var(--radius-xl) !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-xl) !important;
+}
+.modal-header {
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)) !important;
+    color: #fff !important;
+    border-bottom: none !important;
+    padding: 20px 24px !important;
+}
+.modal-header .modal-title {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+}
+.modal-header .close {
+    color: rgba(255,255,255,0.8) !important;
+    text-shadow: none !important;
+    font-size: 20px !important;
+}
+.modal-header .close:hover { color: #fff !important; }
+.modal-body { padding: 24px !important; }
+.modal-footer {
+    border-top: 1px solid var(--gray-100) !important;
+    padding: 16px 24px !important;
+    background: var(--gray-50) !important;
+}
+
+/* ── Statistic Cards (kemhan style) ── */
+.stat-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border-left: 4px solid var(--maroon);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.stat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+.stat-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+.stat-card-icon.maroon { background: var(--maroon-subtle); color: var(--maroon); }
+.stat-card-icon.gold   { background: var(--gold-pale); color: var(--gold-dark); }
+.stat-card-icon.green  { background: #e8f5e9; color: #2e7d32; }
+.stat-card-icon.blue   { background: #e3f2fd; color: #1565c0; }
+.stat-card-number {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+.stat-card-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ── DataTable override ── */
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    border: 1.5px solid var(--gray-200) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: 6px 10px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+}
+.dataTables_wrapper .dataTables_filter input:focus {
+    border-color: var(--maroon) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(129,2,2,0.1) !important;
+}
+
+/* ── Utility Classes ── */
+.text-maroon { color: var(--maroon) !important; }
+.text-gold   { color: var(--gold) !important; }
+.bg-maroon   { background-color: var(--maroon) !important; }
+.bg-gold     { background-color: var(--gold) !important; }
+.border-maroon { border-color: var(--maroon) !important; }
+.rounded-kemhan { border-radius: var(--radius-lg) !important; }
+
+/* ── Avatar / Profile Image ── */
+.avatar-circle {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(201,168,76,0.3);
+}
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    font-family: 'Inter', sans-serif !important;
+}
+.breadcrumb-item.active { color: var(--text-muted) !important; }
+.breadcrumb-item a { color: var(--maroon) !important; text-decoration: none !important; }
+
+/* ── Responsive ── */
+@media (max-width: 576px) {
+    .header-custom-vino {
+        min-height: 70px !important;
+        padding: 14px 16px !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .header-left-group h1 { font-size: 1rem !important; }
+    .btn-tambah-custom { padding: 8px 14px !important; font-size: 12px !important; }
+    .card-body { padding: 16px !important; }
+}
+
+@media (max-width: 768px) {
+    .stat-card { padding: 16px !important; }
+    .stat-card-number { font-size: 22px !important; }
+}
